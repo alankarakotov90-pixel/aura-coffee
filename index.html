@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Настройки страницы -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Coffee — кофейня</title>
+  <!-- Подключение стилей -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <!-- Логотип / название -->
+      <a class="logo" href="#">Aura Coffee</a>
+
+      <!-- Навигация по странице -->
+      <nav class="nav" id="nav">
+        <a class="nav__link" href="#hero">Главная</a>
+        <a class="nav__link" href="#menu">Меню</a>
+        <a class="nav__link" href="#order">Предзаказ</a>
+      </nav>
+
+      <!-- Кнопка предзаказа в шапке -->
+      <a class="btn btn--small" href="#order">Предзаказ</a>
+
+      <!-- Кнопка-бургер для телефона -->
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Первый экран (заглушка под дизайн из Figma) -->
+  <section class="hero" id="hero">
+    <div class="container hero__inner">
+      <p class="hero__label">Уютная кофейня в вашем районе</p>
+      <h1 class="hero__title">Почувствуй вкус<br>настоящего кофе</h1>
+      <p class="hero__text">
+        Это заглушка первого экрана. Сюда можно вставить фото и финальный текст из Figma.
+      </p>
+      <a class="btn" href="#menu">Смотреть меню</a>
+    </div>
+  </section>
+
+  <!-- Блок меню -->
+  <section class="menu section" id="menu">
+    <div class="container">
+      <!-- Заголовок секции -->
+      <h2 class="section__title">Меню</h2>
+      <p class="section__subtitle">Тестовые карточки — напарник заменит на дизайн из Figma</p>
+
+      <!-- Кнопки переключения категорий -->
+      <div class="filters">
+        <button class="filter-btn active" data-category="all">Все</button>
+        <button class="filter-btn" data-category="coffee">Кофе</button>
+        <button class="filter-btn" data-category="tea">Чай</button>
+        <button class="filter-btn" data-category="dessert">Десерты</button>
+      </div>
+
+      <!-- Список карточек товаров -->
+      <div class="menu__grid" id="menuGrid">
+        <!-- Карточка товара -->
+        <article class="card" data-category="coffee">
+          <div class="card__image">Фото</div>
+          <div class="card__body">
+            <h3 class="card__title">Капучино</h3>
+            <p class="card__desc">Классический кофе с молочной пенкой</p>
+            <p class="card__price">250 ₽</p>
+          </div>
+        </article>
+
+        <!-- Карточка товара -->
+        <article class="card" data-category="coffee">
+          <div class="card__image">Фото</div>
+          <div class="card__body">
+            <h3 class="card__title">Латте</h3>
+            <p class="card__desc">Мягкий кофейный напиток с молоком</p>
+            <p class="card__price">290 ₽</p>
+          </div>
+        </article>
+
+        <!-- Карточка товара -->
+        <article class="card" data-category="tea">
+          <div class="card__image">Фото</div>
+          <div class="card__body">
+            <h3 class="card__title">Матча латте</h3>
+            <p class="card__desc">Зелёный чай матча на молоке</p>
+            <p class="card__price">320 ₽</p>
+          </div>
+        </article>
+
+        <!-- Карточка товара -->
+        <article class="card" data-category="tea">
+          <div class="card__image">Фото</div>
+          <div class="card__body">
+            <h3 class="card__title">Чай ягодный</h3>
+            <p class="card__desc">Авторский чай с ягодами и специями</p>
+            <p class="card__price">270 ₽</p>
+          </div>
+        </article>
+
+        <!-- Карточка товара -->
+        <article class="card" data-category="dessert">
+          <div class="card__image">Фото</div>
+          <div class="card__body">
+            <h3 class="card__title">Чизкейк</h3>
+            <p class="card__desc">Нежный сливочный чизкейк</p>
+            <p class="card__price">350 ₽</p>
+          </div>
+        </article>
+
+        <!-- Карточка товара -->
+        <article class="card" data-category="dessert">
+          <div class="card__image">Фото</div>
+          <div class="card__body">
+            <h3 class="card__title">Круассан</h3>
+            <p class="card__desc">Свежая выпечка с хрустящей корочкой</p>
+            <p class="card__price">190 ₽</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок предзаказа -->
+  <section class="order section" id="order">
+    <div class="container order__inner">
+      <!-- Текст слева -->
+      <div class="order__info">
+        <h2 class="section__title">Предзаказ</h2>
+        <p class="section__subtitle">
+          Оставьте заявку — мы подготовим ваш заказ к указанному времени.
+        </p>
+        <p class="order__note">Это демо-форма: данные никуда не отправляются.</p>
+      </div>
+
+      <!-- Форма предзаказа -->
+      <form class="form" id="orderForm" novalidate>
+        <!-- Поле: имя -->
+        <label class="form__label" for="name">Ваше имя</label>
+        <input class="form__input" type="text" id="name" name="name" placeholder="Например, Анна">
+
+        <!-- Поле: телефон -->
+        <label class="form__label" for="phone">Телефон</label>
+        <input class="form__input" type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__">
+
+        <!-- Поле: выбор напитка -->
+        <label class="form__label" for="drink">Напиток или десерт</label>
+        <select class="form__input" id="drink" name="drink">
+          <option value="">Выберите из списка</option>
+          <option value="Капучино">Капучино — 250 ₽</option>
+          <option value="Латте">Латте — 290 ₽</option>
+          <option value="Матча латте">Матча латте — 320 ₽</option>
+          <option value="Чай ягодный">Чай ягодный — 270 ₽</option>
+          <option value="Чизкейк">Чизкейк — 350 ₽</option>
+          <option value="Круассан">Круассан — 190 ₽</option>
+        </select>
+
+        <!-- Поле: время -->
+        <label class="form__label" for="time">Время получения</label>
+        <input class="form__input" type="time" id="time" name="time">
+
+        <!-- Текст ошибки -->
+        <p class="form__error" id="formError"></p>
+
+        <!-- Кнопка отправки -->
+        <button class="btn btn--full" type="submit">Отправить предзаказ</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Сообщение об успешной отправке -->
+  <div class="success" id="successMessage">
+    <div class="success__box">
+      <h3 class="success__title">Заявка принята!</h3>
+      <p class="success__text" id="successText">Мы скоро свяжемся с вами.</p>
+      <button class="btn btn--small" id="successClose" type="button">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Подвал сайта -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__logo">Aura Coffee</p>
+      <p class="footer__text">© 2026 Aura Coffee. Учебный проект.</p>
+    </div>
+  </footer>
+
+  <!-- Подключение скрипта -->
+  <script src="script.js"></script>
+</body>
+</html>
