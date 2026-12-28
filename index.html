@@ -1,10 +1,17 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <!-- Настройки страницы -->
+  <!-- Основные настройки страницы -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aura Coffee — кофейня</title>
+  <title>Caffè Palermo — сицилийская кофейня</title>
+  <meta name="description" content="Caffè Palermo — кофейня с сицилийским характером. Свежая обжарка, авторские напитки и утренняя выпечка в центре города.">
+
+  <!-- Подключение шрифтов -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
   <!-- Подключение стилей -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,21 +20,36 @@
   <!-- Шапка сайта -->
   <header class="header">
     <div class="container header__inner">
-      <!-- Логотип / название -->
-      <a class="logo" href="#">Aura Coffee</a>
+      <!-- Логотип с эмблемой -->
+      <a class="logo" href="#home" aria-label="Caffè Palermo — на главную">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14.5" stroke="currentColor"/>
+            <path d="M10 13h9a0 0 0 0 1 0 0v4.5a4.5 4.5 0 0 1-4.5 4.5h0A4.5 4.5 0 0 1 10 17.5V13Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M19 14h1.2a2.2 2.2 0 0 1 0 4.4H19" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M13 9.5c0-1 1-1 1-2M16 9.5c0-1 1-1 1-2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M9 24h12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__name">Caffè Palermo</span>
+          <span class="logo__sub">Sicilian Espresso Bar</span>
+        </span>
+      </a>
 
-      <!-- Навигация по странице -->
+      <!-- Навигация -->
       <nav class="nav" id="nav">
-        <a class="nav__link" href="#hero">Главная</a>
+        <a class="nav__link" href="#home">Главная</a>
         <a class="nav__link" href="#menu">Меню</a>
+        <a class="nav__link" href="#about">О нас</a>
         <a class="nav__link" href="#order">Предзаказ</a>
       </nav>
 
-      <!-- Кнопка предзаказа в шапке -->
-      <a class="btn btn--small" href="#order">Предзаказ</a>
+      <!-- Кнопка предзаказа -->
+      <a class="btn btn--small header__btn" href="#order">Предзаказ</a>
 
-      <!-- Кнопка-бургер для телефона -->
-      <button class="burger" id="burger" aria-label="Открыть меню">
+      <!-- Кнопка мобильного меню -->
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
         <span></span>
         <span></span>
         <span></span>
@@ -35,15 +57,57 @@
     </div>
   </header>
 
-  <!-- Первый экран (заглушка под дизайн из Figma) -->
-  <section class="hero" id="hero">
+  <!-- Главный экран -->
+  <section class="hero" id="home">
     <div class="container hero__inner">
-      <p class="hero__label">Уютная кофейня в вашем районе</p>
-      <h1 class="hero__title">Почувствуй вкус<br>настоящего кофе</h1>
-      <p class="hero__text">
-        Это заглушка первого экрана. Сюда можно вставить фото и финальный текст из Figma.
-      </p>
-      <a class="btn" href="#menu">Смотреть меню</a>
+      <!-- Текстовая часть -->
+      <div class="hero__content">
+        <p class="hero__eyebrow">Кофейня в сердце города</p>
+        <h1 class="hero__title">Сицилийский характер<br>в каждой чашке</h1>
+        <p class="hero__text">
+          Обжариваем зёрна небольшими партиями, варим эспрессо с характером и встречаем вас ароматом утренней выпечки. Загляните на минуту — или останьтесь подольше.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#menu">Открыть меню</a>
+          <a class="btn btn--outline" href="#order">Предзаказ к времени</a>
+        </div>
+        <!-- Короткие преимущества -->
+        <div class="hero__notes">
+          <span class="hero__note">Свежая обжарка</span>
+          <span class="hero__note">Сезонные десерты</span>
+          <span class="hero__note">Уютная атмосфера</span>
+        </div>
+      </div>
+
+      <!-- Фото главного экрана -->
+      <div class="hero__media">
+        <img class="hero__image" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=1200&q=80" alt="Чашка капучино с латте-артом на деревянном столе" width="1200" height="1500">
+        <div class="hero__badge">
+          <span class="hero__badge-top">С 08:00</span>
+          <span class="hero__badge-bottom">свежий эспрессо</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок преимуществ -->
+  <section class="features">
+    <div class="container features__grid">
+      <!-- Преимущество -->
+      <div class="feature">
+        <p class="feature__title">Зерно с характером</p>
+        <p class="feature__text">Отбираем сорта с насыщенным вкусом и обжариваем так, чтобы раскрыть их сладость.</p>
+      </div>
+      <!-- Преимущество -->
+      <div class="feature">
+        <p class="feature__title">Выпечка каждое утро</p>
+        <p class="feature__text">Канноли, круассаны и десерты готовим небольшими партиями — чтобы всегда были свежими.</p>
+      </div>
+      <!-- Преимущество -->
+      <div class="feature">
+        <p class="feature__title">Ваш заказ вовремя</p>
+        <p class="feature__text">Оформите предзаказ, и мы приготовим напиток к вашему приходу.</p>
+      </div>
     </div>
   </section>
 
@@ -51,78 +115,172 @@
   <section class="menu section" id="menu">
     <div class="container">
       <!-- Заголовок секции -->
-      <h2 class="section__title">Меню</h2>
-      <p class="section__subtitle">Тестовые карточки — напарник заменит на дизайн из Figma</p>
-
-      <!-- Кнопки переключения категорий -->
-      <div class="filters">
-        <button class="filter-btn active" data-category="all">Все</button>
-        <button class="filter-btn" data-category="coffee">Кофе</button>
-        <button class="filter-btn" data-category="tea">Чай</button>
-        <button class="filter-btn" data-category="dessert">Десерты</button>
+      <div class="section__head">
+        <p class="section__eyebrow">Наше меню</p>
+        <h2 class="section__title">Вкусы, к которым хочется возвращаться</h2>
+        <p class="section__subtitle">Классический кофе, авторские напитки и десерты с сицилийским настроением.</p>
       </div>
 
-      <!-- Список карточек товаров -->
+      <!-- Кнопки категорий -->
+      <div class="filters" aria-label="Категории меню">
+        <button class="filter-btn active" type="button" data-category="all">Все</button>
+        <button class="filter-btn" type="button" data-category="coffee">Кофе</button>
+        <button class="filter-btn" type="button" data-category="drinks">Чай и напитки</button>
+        <button class="filter-btn" type="button" data-category="dessert">Десерты</button>
+      </div>
+
+      <!-- Сетка карточек меню -->
       <div class="menu__grid" id="menuGrid">
-        <!-- Карточка товара -->
+        <!-- Карточка: эспрессо -->
         <article class="card" data-category="coffee">
-          <div class="card__image">Фото</div>
+          <div class="card__media">
+            <img class="card__image" src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80" alt="Эспрессо в керамической чашке" loading="lazy" width="800" height="1000">
+          </div>
           <div class="card__body">
-            <h3 class="card__title">Капучино</h3>
-            <p class="card__desc">Классический кофе с молочной пенкой</p>
-            <p class="card__price">250 ₽</p>
+            <div class="card__top">
+              <h3 class="card__title">Эспрессо Палермо</h3>
+              <span class="card__price">180 ₽</span>
+            </div>
+            <p class="card__desc">Плотный, насыщенный шот с ореховым послевкусием и мягкой горчинкой.</p>
+            <p class="card__meta">60 мл</p>
           </div>
         </article>
 
-        <!-- Карточка товара -->
+        <!-- Карточка: капучино -->
         <article class="card" data-category="coffee">
-          <div class="card__image">Фото</div>
+          <div class="card__media">
+            <img class="card__image" src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80" alt="Капучино с молочной пенкой" loading="lazy" width="800" height="1000">
+          </div>
           <div class="card__body">
-            <h3 class="card__title">Латте</h3>
-            <p class="card__desc">Мягкий кофейный напиток с молоком</p>
-            <p class="card__price">290 ₽</p>
+            <div class="card__top">
+              <h3 class="card__title">Капучино Классико</h3>
+              <span class="card__price">250 ₽</span>
+            </div>
+            <p class="card__desc">Баланс эспрессо и бархатистой молочной пены — тот самый уютный вкус.</p>
+            <p class="card__meta">250 мл</p>
           </div>
         </article>
 
-        <!-- Карточка товара -->
-        <article class="card" data-category="tea">
-          <div class="card__image">Фото</div>
+        <!-- Карточка: фисташковый раф -->
+        <article class="card" data-category="coffee">
+          <div class="card__media">
+            <img class="card__image" src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=80" alt="Нежный кофейный напиток в стеклянном стакане" loading="lazy" width="800" height="1000">
+          </div>
           <div class="card__body">
-            <h3 class="card__title">Матча латте</h3>
-            <p class="card__desc">Зелёный чай матча на молоке</p>
-            <p class="card__price">320 ₽</p>
+            <div class="card__top">
+              <h3 class="card__title">Фисташковый раф «Сицилия»</h3>
+              <span class="card__price">340 ₽</span>
+            </div>
+            <p class="card__desc">Сливочный раф с фисташковой пастой и деликатным сладким ароматом.</p>
+            <p class="card__meta">300 мл</p>
           </div>
         </article>
 
-        <!-- Карточка товара -->
-        <article class="card" data-category="tea">
-          <div class="card__image">Фото</div>
+        <!-- Карточка: флэт уайт -->
+        <article class="card" data-category="coffee">
+          <div class="card__media">
+            <img class="card__image" src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=800&q=80" alt="Флэт уайт с латте-артом" loading="lazy" width="800" height="1000">
+          </div>
           <div class="card__body">
-            <h3 class="card__title">Чай ягодный</h3>
-            <p class="card__desc">Авторский чай с ягодами и специями</p>
-            <p class="card__price">270 ₽</p>
+            <div class="card__top">
+              <h3 class="card__title">Флэт Уайт</h3>
+              <span class="card__price">270 ₽</span>
+            </div>
+            <p class="card__desc">Двойной эспрессо с тонким слоем молока для тех, кто любит кофе поярче.</p>
+            <p class="card__meta">200 мл</p>
           </div>
         </article>
 
-        <!-- Карточка товара -->
+        <!-- Карточка: чай -->
+        <article class="card" data-category="drinks">
+          <div class="card__media">
+            <img class="card__image" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80" alt="Чай с цитрусом в прозрачном чайнике" loading="lazy" width="800" height="1000">
+          </div>
+          <div class="card__body">
+            <div class="card__top">
+              <h3 class="card__title">Сицилийский чай с бергамотом и апельсином</h3>
+              <span class="card__price">290 ₽</span>
+            </div>
+            <p class="card__desc">Ароматный чёрный чай с цитрусовыми нотами, мёдом и тёплым пряным шлейфом.</p>
+            <p class="card__meta">400 мл</p>
+          </div>
+        </article>
+
+        <!-- Карточка: матча -->
+        <article class="card" data-category="drinks">
+          <div class="card__media">
+            <img class="card__image" src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80" alt="Матча латте в чашке" loading="lazy" width="800" height="1000">
+          </div>
+          <div class="card__body">
+            <div class="card__top">
+              <h3 class="card__title">Матча Латте</h3>
+              <span class="card__price">310 ₽</span>
+            </div>
+            <p class="card__desc">Японская матча на молоке — мягкий, бодрящий напиток с травянистым вкусом.</p>
+            <p class="card__meta">300 мл</p>
+          </div>
+        </article>
+
+        <!-- Карточка: канноли -->
         <article class="card" data-category="dessert">
-          <div class="card__image">Фото</div>
+          <div class="card__media">
+            <img class="card__image" src="https://images.unsplash.com/photo-1600628421055-4d30de868b8f?auto=format&fit=crop&w=800&q=80" alt="Сицилийские канноли с рикоттой" loading="lazy" width="800" height="1000">
+          </div>
           <div class="card__body">
-            <h3 class="card__title">Чизкейк</h3>
-            <p class="card__desc">Нежный сливочный чизкейк</p>
-            <p class="card__price">350 ₽</p>
+            <div class="card__top">
+              <h3 class="card__title">Сицилийские канноли с рикоттой</h3>
+              <span class="card__price">280 ₽</span>
+            </div>
+            <p class="card__desc">Хрустящая трубочка и нежная кремовая начинка из рикотты по сицилийскому мотиву.</p>
+            <p class="card__meta">120 г</p>
           </div>
         </article>
 
-        <!-- Карточка товара -->
+        <!-- Карточка: тирамису -->
         <article class="card" data-category="dessert">
-          <div class="card__image">Фото</div>
+          <div class="card__media">
+            <img class="card__image" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80" alt="Классический тирамису в креманке" loading="lazy" width="800" height="1000">
+          </div>
           <div class="card__body">
-            <h3 class="card__title">Круассан</h3>
-            <p class="card__desc">Свежая выпечка с хрустящей корочкой</p>
-            <p class="card__price">190 ₽</p>
+            <div class="card__top">
+              <h3 class="card__title">Классический тирамису</h3>
+              <span class="card__price">350 ₽</span>
+            </div>
+            <p class="card__desc">Воздушный десерт с маскарпоне, кофе и какао — идеальная пара к эспрессо.</p>
+            <p class="card__meta">150 г</p>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок о кофейне -->
+  <section class="about section" id="about">
+    <div class="container about__inner">
+      <!-- Фото о кофейне -->
+      <div class="about__media">
+        <img class="about__image" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80" alt="Бариста готовит кофе за стойкой кофейни" loading="lazy" width="1200" height="1400">
+      </div>
+      <!-- Текст о кофейне -->
+      <div class="about__content">
+        <p class="section__eyebrow">О кофейне</p>
+        <h2 class="section__title">Место, где утро начинается вкусно</h2>
+        <p class="about__text">
+          Caffè Palermo — это маленькая кофейня с большим уважением к кофе. Мы вдохновились сицилийской традицией: здесь ценят крепкий эспрессо, неспешные разговоры и хорошие десерты.
+        </p>
+        <p class="about__text">
+          Каждую чашку готовим вручную, а выпечку подбираем так, чтобы она идеально дополняла напитки. Заходите перед работой, встречайтесь с друзьями или берите кофе с собой.
+        </p>
+        <div class="about__details">
+          <div class="about__detail">
+            <span class="about__detail-label">Адрес</span>
+            <span class="about__detail-value">ул. Лимонная, 12, Москва</span>
+          </div>
+          <div class="about__detail">
+            <span class="about__detail-label">Часы работы</span>
+            <span class="about__detail-value">Ежедневно 08:00 – 22:00</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -130,66 +288,110 @@
   <!-- Блок предзаказа -->
   <section class="order section" id="order">
     <div class="container order__inner">
-      <!-- Текст слева -->
+      <!-- Текст предзаказа -->
       <div class="order__info">
-        <h2 class="section__title">Предзаказ</h2>
-        <p class="section__subtitle">
-          Оставьте заявку — мы подготовим ваш заказ к указанному времени.
-        </p>
-        <p class="order__note">Это демо-форма: данные никуда не отправляются.</p>
+        <p class="section__eyebrow">Предзаказ</p>
+        <h2 class="section__title">Приготовим к вашему приходу</h2>
+        <p class="section__subtitle">Выберите напиток или десерт, укажите удобное время — и заберите заказ без ожидания.</p>
+        <div class="order__contacts">
+          <p class="order__contact"><span class="order__contact-label">Телефон</span> +7 (495) 123-45-67</p>
+          <p class="order__contact"><span class="order__contact-label">Адрес</span> ул. Лимонная, 12, Москва</p>
+          <p class="order__contact"><span class="order__contact-label">Время работы</span> 08:00 – 22:00</p>
+        </div>
       </div>
 
       <!-- Форма предзаказа -->
       <form class="form" id="orderForm" novalidate>
-        <!-- Поле: имя -->
-        <label class="form__label" for="name">Ваше имя</label>
-        <input class="form__input" type="text" id="name" name="name" placeholder="Например, Анна">
+        <div class="form__group">
+          <label class="form__label" for="name">Ваше имя</label>
+          <input class="form__input" type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name">
+        </div>
 
-        <!-- Поле: телефон -->
-        <label class="form__label" for="phone">Телефон</label>
-        <input class="form__input" type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__">
+        <div class="form__group">
+          <label class="form__label" for="phone">Телефон</label>
+          <input class="form__input" type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+        </div>
 
-        <!-- Поле: выбор напитка -->
-        <label class="form__label" for="drink">Напиток или десерт</label>
-        <select class="form__input" id="drink" name="drink">
-          <option value="">Выберите из списка</option>
-          <option value="Капучино">Капучино — 250 ₽</option>
-          <option value="Латте">Латте — 290 ₽</option>
-          <option value="Матча латте">Матча латте — 320 ₽</option>
-          <option value="Чай ягодный">Чай ягодный — 270 ₽</option>
-          <option value="Чизкейк">Чизкейк — 350 ₽</option>
-          <option value="Круассан">Круассан — 190 ₽</option>
-        </select>
+        <div class="form__group">
+          <label class="form__label" for="drink">Что приготовить</label>
+          <select class="form__input" id="drink" name="drink">
+            <option value="">Выберите позицию из меню</option>
+            <option value="Эспрессо Палермо">Эспрессо Палермо — 180 ₽</option>
+            <option value="Капучино Классико">Капучино Классико — 250 ₽</option>
+            <option value="Фисташковый раф «Сицилия»">Фисташковый раф «Сицилия» — 340 ₽</option>
+            <option value="Флэт Уайт">Флэт Уайт — 270 ₽</option>
+            <option value="Сицилийский чай с бергамотом и апельсином">Сицилийский чай с бергамотом и апельсином — 290 ₽</option>
+            <option value="Матча Латте">Матча Латте — 310 ₽</option>
+            <option value="Сицилийские канноли с рикоттой">Сицилийские канноли с рикоттой — 280 ₽</option>
+            <option value="Классический тирамису">Классический тирамису — 350 ₽</option>
+          </select>
+        </div>
 
-        <!-- Поле: время -->
-        <label class="form__label" for="time">Время получения</label>
-        <input class="form__input" type="time" id="time" name="time">
+        <div class="form__group">
+          <label class="form__label" for="time">Желаемое время</label>
+          <input class="form__input" type="time" id="time" name="time">
+        </div>
 
-        <!-- Текст ошибки -->
-        <p class="form__error" id="formError"></p>
+        <!-- Сообщение об ошибке -->
+        <p class="form__error" id="formError" aria-live="polite"></p>
 
-        <!-- Кнопка отправки -->
-        <button class="btn btn--full" type="submit">Отправить предзаказ</button>
+        <button class="btn btn--full" type="submit">Оформить заказ</button>
+        <p class="form__hint">Мы свяжемся с вами для подтверждения заказа.</p>
       </form>
     </div>
   </section>
 
-  <!-- Сообщение об успешной отправке -->
-  <div class="success" id="successMessage">
-    <div class="success__box">
-      <h3 class="success__title">Заявка принята!</h3>
-      <p class="success__text" id="successText">Мы скоро свяжемся с вами.</p>
-      <button class="btn btn--small" id="successClose" type="button">Закрыть</button>
-    </div>
-  </div>
-
-  <!-- Подвал сайта -->
+  <!-- Подвал -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="footer__logo">Aura Coffee</p>
-      <p class="footer__text">© 2026 Aura Coffee. Учебный проект.</p>
+      <!-- Бренд в подвале -->
+      <div class="footer__brand">
+        <p class="footer__logo">Caffè Palermo</p>
+        <p class="footer__tagline">Сицилийский характер в каждой чашке.</p>
+      </div>
+
+      <!-- Навигация в подвале -->
+      <div class="footer__col">
+        <p class="footer__title">Навигация</p>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="#home">Главная</a></li>
+          <li><a class="footer__link" href="#menu">Меню</a></li>
+          <li><a class="footer__link" href="#about">О нас</a></li>
+          <li><a class="footer__link" href="#order">Предзаказ</a></li>
+        </ul>
+      </div>
+
+      <!-- Контакты в подвале -->
+      <div class="footer__col">
+        <p class="footer__title">Контакты</p>
+        <ul class="footer__list">
+          <li>ул. Лимонная, 12, Москва</li>
+          <li>+7 (495) 123-45-67</li>
+          <li>Ежедневно 08:00 – 22:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Нижняя строка подвала -->
+    <div class="container footer__bottom">
+      <p>© 2026 Caffè Palermo. Все права защищены.</p>
     </div>
   </footer>
+
+  <!-- Окно подтверждения заказа -->
+  <div class="modal" id="successModal" aria-hidden="true">
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 12.5l2.5 2.5L16 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 class="modal__title" id="modalTitle">Заказ принят</h3>
+      <p class="modal__text" id="modalText">Мы свяжемся с вами для подтверждения.</p>
+      <button class="btn btn--small" id="modalClose" type="button">Хорошо</button>
+    </div>
+  </div>
 
   <!-- Подключение скрипта -->
   <script src="script.js"></script>
