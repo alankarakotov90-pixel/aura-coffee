@@ -1,31 +1,105 @@
-/* Базовые настройки и палитра Caffè Palermo */
+/* Базовые настройки и палитра */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #F7F3EC;
+  background-color: #f5f2eb;
   color: #1E1510;
   line-height: 1.5;
 }
 
 /* Общий контейнер */
 .container {
-  width: min(960px, calc(100% - 32px));
+  width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
 }
 
-/* Минимальный заголовок страницы (зона напарника) */
-.page-header {
-  padding: 28px 0 20px;
-  border-bottom: 1px solid #DDD3C7;
+/* Логотип вверху страницы */
+.site-header {
+  padding: 24px 0;
+  border-bottom: 1px solid #DDD4C8;
 }
 
-.brand { font-size: 32px; font-weight: 700; }
-.note { margin-top: 6px; color: #6B625C; font-size: 14px; }
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #1E1510;
+}
 
-/* Общие отступы и заголовок секции */
-.section { padding: 36px 0; }
-.section-title { font-size: 28px; margin-bottom: 20px; }
+.logo__mark {
+  color: #3d5a45;
+  display: flex;
+  align-items: center;
+}
+
+.logo__name {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.logo__sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6B625C;
+}
+
+/* Заглушка для зоны напарника */
+.partner-zone {
+  padding: 24px 0 0;
+}
+
+.partner-zone__box {
+  border: 1px dashed #CFC3B4;
+  background-color: #FBF8F3;
+  border-radius: 10px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.partner-zone__label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #3d5a45;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.partner-zone__text {
+  color: #6B625C;
+  font-size: 15px;
+}
+
+/* Общие стили секций */
+.section {
+  padding: 44px 0;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3d5a45;
+  margin-bottom: 10px;
+}
+
+.section-label--light {
+  color: #D7E2D9;
+}
+
+.section-title {
+  font-size: 32px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: #1E1510;
+}
 
 /* Кнопки фильтра категорий */
 .filters {
@@ -36,7 +110,7 @@ body {
 }
 
 .filter-btn {
-  padding: 10px 18px;
+  padding: 10px 20px;
   border: 1px solid #CFC3B4;
   background-color: #FFFFFF;
   color: #1E1510;
@@ -47,9 +121,9 @@ body {
 
 /* Активная кнопка категории */
 .filter-btn.active {
-  background-color: #2E4A3E;
-  border-color: #2E4A3E;
-  color: #F7F3EC;
+  background-color: #3d5a45;
+  border-color: #3d5a45;
+  color: #f5f2eb;
 }
 
 /* Сетка карточек меню */
@@ -59,7 +133,7 @@ body {
   gap: 16px;
 }
 
-/* Карточка-пример (простой слот для напарника) */
+/* Базовая карточка-пример для напарника */
 .card {
   background-color: #FFFFFF;
   border: 1px solid #E6DDD0;
@@ -69,37 +143,132 @@ body {
 
 .card-title { font-size: 18px; margin-bottom: 6px; }
 .card-meta { font-size: 14px; color: #6B625C; margin-bottom: 10px; }
-.card-price { font-size: 16px; font-weight: 700; color: #2E4A3E; }
+.card-price { font-size: 16px; font-weight: 700; color: #3d5a45; }
 
 /* Скрытая карточка при фильтрации */
 .card.hidden { display: none; }
 
-/* Форма предзаказа */
-.order-form {
-  max-width: 520px;
-  background-color: #FFFFFF;
-  border: 1px solid #E6DDD0;
+/* Блок предзаказа: двухколоночная сетка */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #DDD4C8;
+}
+
+/* Левая колонка с информацией */
+.order-info {
+  background-color: #3d5a45;
+  color: #F6F3EE;
+  padding: 40px 36px;
+}
+
+.order-info__title {
+  font-size: 34px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  color: #FFFFFF;
+}
+
+.order-info__text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #E3EAE4;
+  margin-bottom: 28px;
+  max-width: 420px;
+}
+
+/* Список условий самовывоза */
+.order-info__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.order-info__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 15px;
+}
+
+.order-info__term { color: #D4DDD6; }
+.order-info__value { font-weight: 600; color: #FFFFFF; text-align: right; }
+
+/* Динамический блок «Ваш выбор» */
+.order-choice {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 10px;
-  padding: 24px;
+  padding: 20px;
+}
+
+.order-choice__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #D4DDD6;
+  margin-bottom: 10px;
+}
+
+.order-choice__name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.order-choice__price {
+  font-size: 16px;
+  color: #E6D9C8;
+}
+
+/* Правая колонка с формой */
+.order-form-wrap {
+  background-color: #FFFFFF;
+  padding: 40px 36px;
+}
+
+/* Сетка полей формы в два ряда */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  margin-bottom: 6px;
 }
 
 .form-label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   font-size: 14px;
   font-weight: 600;
+  color: #1E1510;
 }
 
 .form-input {
   width: 100%;
-  padding: 12px;
-  margin-bottom: 16px;
+  min-height: 48px;
+  padding: 12px 14px;
   border: 1px solid #D6CCC0;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 15px;
   font-family: Arial, sans-serif;
   background-color: #FCFAF7;
   color: #1E1510;
+}
+
+.form-input:focus {
+  outline: 2px solid rgba(61, 90, 69, 0.2);
+  border-color: #3d5a45;
 }
 
 /* Подсветка поля с ошибкой */
@@ -108,31 +277,102 @@ body {
   background-color: #FFF8F7;
 }
 
-/* Кнопка отправки */
+/* Текст ошибки под полем */
+.field-error {
+  min-height: 20px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #B84A3A;
+  line-height: 1.4;
+}
+
+/* Кнопка оформления заказа */
 .btn {
   width: 100%;
-  padding: 13px 20px;
-  background-color: #2E4A3E;
-  color: #F7F3EC;
+  margin-top: 10px;
+  padding: 15px 24px;
+  background-color: #3d5a45;
+  color: #f5f2eb;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-/* Сообщение об ошибке или успехе */
-.form-message { margin-top: 14px; font-size: 14px; min-height: 20px; }
-.form-message.error { color: #B84A3A; }
-.form-message.success { color: #2E4A3E; }
+.btn:hover {
+  background-color: #324A39;
+}
 
-/* Адаптивность для телефонов */
+/* Сообщение об успешном оформлении */
+.form-success {
+  display: none;
+  margin-top: 18px;
+  padding: 14px 16px;
+  background-color: #EEF4F0;
+  border: 1px solid #CFE0D4;
+  border-radius: 8px;
+  color: #2F5A3D;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.form-success.show {
+  display: block;
+}
+
+/* Подвал сайта */
+.footer {
+  background-color: #1E1510;
+  color: #E8E1D9;
+  padding: 32px 0;
+  margin-top: 20px;
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.footer__name {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.footer__note {
+  font-size: 14px;
+  color: #B9AEA3;
+}
+
+.footer__contacts {
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #D8CFC5;
+}
+
+/* Адаптивность для планшетов и телефонов */
 @media (max-width: 768px) {
-  .brand { font-size: 28px; }
-  .section-title { font-size: 24px; }
+  .section-title { font-size: 28px; }
 
-  /* Кнопки и карточки перестраиваются в одну колонку */
-  .filters { flex-direction: column; align-items: stretch; }
+  /* Меню и кнопки в одну колонку */
+  .filters { flex-direction: column; }
   .filter-btn { width: 100%; }
   .menu-list { grid-template-columns: 1fr; }
-  .order-form { max-width: 100%; padding: 20px; }
+
+  /* Блок предзаказа в одну колонку */
+  .order-layout { grid-template-columns: 1fr; }
+  .order-info { padding: 28px 22px; }
+  .order-info__title { font-size: 30px; }
+  .order-form-wrap { padding: 28px 22px; }
+
+  /* Поля формы в одну колонку */
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+
+  /* Подвал в одну колонку */
+  .footer__inner { flex-direction: column; }
+  .footer__contacts { text-align: left; }
 }

@@ -4,107 +4,204 @@
   <!-- Настройки страницы -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Caffè Palermo</title>
+  <title>Caffè Palermo — Sicilian Espresso Bar</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Минимальный заголовок страницы (блок шапки и витрины — зона напарника) -->
-  <header class="page-header">
+  <!-- Логотип (вернули из предыдущей версии) -->
+  <header class="site-header">
     <div class="container">
-      <p class="brand">Caffè Palermo</p>
-      <p class="note">Блок шапки и витрины — зона напарника</p>
+      <div class="logo">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14.5" stroke="currentColor"/>
+            <path d="M10 13h9a0 0 0 0 1 0 0v4.5a4.5 4.5 0 0 1-4.5 4.5h0A4.5 4.5 0 0 1 10 17.5V13Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M19 14h1.2a2.2 2.2 0 0 1 0 4.4H19" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M13 9.5c0-1 1-1 1-2M16 9.5c0-1 1-1 1-2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M9 24h12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__name">Caffè Palermo</span>
+          <span class="logo__sub">Sicilian Espresso Bar</span>
+        </span>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-
-    <!-- Пункт 1 — Переключение категорий -->
-    <section class="section" id="menu">
-      <h2 class="section-title">Меню</h2>
-
-      <!-- Кнопки фильтра категорий -->
-      <div class="filters">
-        <button class="filter-btn active" data-category="all" type="button">Все</button>
-        <button class="filter-btn" data-category="coffee" type="button">Кофе</button>
-        <button class="filter-btn" data-category="drinks" type="button">Чай и напитки</button>
-        <button class="filter-btn" data-category="dessert" type="button">Десерты</button>
+  <!-- Заглушка для зоны напарника (шапка и первый экран) -->
+  <section class="partner-zone">
+    <div class="container">
+      <div class="partner-zone__box">
+        <p class="partner-zone__label">Зона напарника</p>
+        <p class="partner-zone__text">Здесь будет шапка с навигацией и первый экран (витрина). Дизайн карточек меню — тоже зона напарника.</p>
       </div>
+    </div>
+  </section>
 
-      <!-- Карточки-примеры (напарник заменит на свои из Figma) -->
-      <div class="menu-list">
-        <article class="card" data-category="coffee">
-          <h3 class="card-title">Эспрессо Палермо</h3>
-          <p class="card-meta">60 мл</p>
-          <p class="card-price">180 ₽</p>
-        </article>
+  <main>
 
-        <article class="card" data-category="coffee">
-          <h3 class="card-title">Капучино Классико</h3>
-          <p class="card-meta">250 мл</p>
-          <p class="card-price">250 ₽</p>
-        </article>
+    <!-- Пункт 1 — Переключение категорий меню -->
+    <section class="section" id="menu">
+      <div class="container">
+        <p class="section-label">Меню</p>
+        <h2 class="section-title">Выберите напиток или десерт</h2>
 
-        <article class="card" data-category="drinks">
-          <h3 class="card-title">Сицилийский чай с цитрусом</h3>
-          <p class="card-meta">400 мл</p>
-          <p class="card-price">290 ₽</p>
-        </article>
+        <!-- Кнопки фильтра категорий -->
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-category="all" type="button">Все</button>
+          <button class="filter-btn" data-category="coffee" type="button">Кофе</button>
+          <button class="filter-btn" data-category="drinks" type="button">Чай и напитки</button>
+          <button class="filter-btn" data-category="dessert" type="button">Десерты</button>
+        </div>
 
-        <article class="card" data-category="drinks">
-          <h3 class="card-title">Матча Латте</h3>
-          <p class="card-meta">300 мл</p>
-          <p class="card-price">310 ₽</p>
-        </article>
+        <!-- Базовые карточки-примеры (дизайн доработает напарник) -->
+        <div class="menu-list" id="menuList">
+          <article class="card" data-category="coffee">
+            <h3 class="card-title">Эспрессо Палермо</h3>
+            <p class="card-meta">60 мл</p>
+            <p class="card-price">180 ₽</p>
+          </article>
 
-        <article class="card" data-category="dessert">
-          <h3 class="card-title">Канноли с рикоттой</h3>
-          <p class="card-meta">120 г</p>
-          <p class="card-price">280 ₽</p>
-        </article>
+          <article class="card" data-category="coffee">
+            <h3 class="card-title">Капучино Классико</h3>
+            <p class="card-meta">250 мл</p>
+            <p class="card-price">250 ₽</p>
+          </article>
 
-        <article class="card" data-category="dessert">
-          <h3 class="card-title">Тирамису</h3>
-          <p class="card-meta">150 г</p>
-          <p class="card-price">350 ₽</p>
-        </article>
+          <article class="card" data-category="drinks">
+            <h3 class="card-title">Сицилийский чай с цитрусом</h3>
+            <p class="card-meta">400 мл</p>
+            <p class="card-price">290 ₽</p>
+          </article>
+
+          <article class="card" data-category="drinks">
+            <h3 class="card-title">Матча Латте</h3>
+            <p class="card-meta">300 мл</p>
+            <p class="card-price">310 ₽</p>
+          </article>
+
+          <article class="card" data-category="dessert">
+            <h3 class="card-title">Канноли с рикоттой</h3>
+            <p class="card-meta">120 г</p>
+            <p class="card-price">280 ₽</p>
+          </article>
+
+          <article class="card" data-category="dessert">
+            <h3 class="card-title">Тирамису</h3>
+            <p class="card-meta">150 г</p>
+            <p class="card-price">350 ₽</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Пункт 2 — Форма предзаказа -->
-    <section class="section" id="order">
-      <h2 class="section-title">Предзаказ</h2>
+    <!-- Пункт 2 — Блок предзаказа на всю ширину (две колонки) -->
+    <section class="section order-section" id="order">
+      <div class="container">
+        <div class="order-layout">
 
-      <!-- Форма заказа -->
-      <form class="order-form" id="orderForm" novalidate>
-        <label class="form-label" for="name">Имя</label>
-        <input class="form-input" type="text" id="name" placeholder="Ваше имя">
+          <!-- Левая колонка: информация о предзаказе -->
+          <div class="order-info">
+            <p class="section-label section-label--light">Предзаказ</p>
+            <h2 class="order-info__title">Предзаказ без очереди</h2>
+            <p class="order-info__text">
+              Соберём ваш заказ заранее, чтобы вы забрали его в удобное время без ожидания.
+            </p>
 
-        <label class="form-label" for="phone">Телефон</label>
-        <input class="form-input" type="tel" id="phone" placeholder="+7 (___) ___-__-__">
+            <!-- Условия самовывоза -->
+            <ul class="order-info__list">
+              <li class="order-info__item">
+                <span class="order-info__term">Время приготовления</span>
+                <span class="order-info__value">10–15 минут</span>
+              </li>
+              <li class="order-info__item">
+                <span class="order-info__term">Приём заказов</span>
+                <span class="order-info__value">08:00–21:30</span>
+              </li>
+              <li class="order-info__item">
+                <span class="order-info__term">Оплата</span>
+                <span class="order-info__value">При получении</span>
+              </li>
+            </ul>
 
-        <label class="form-label" for="item">Позиция из меню</label>
-        <select class="form-input" id="item">
-          <option value="">Выберите позицию</option>
-          <option value="Эспрессо Палермо">Эспрессо Палермо — 180 ₽</option>
-          <option value="Капучино Классико">Капучино Классико — 250 ₽</option>
-          <option value="Сицилийский чай с цитрусом">Сицилийский чай с цитрусом — 290 ₽</option>
-          <option value="Матча Латте">Матча Латте — 310 ₽</option>
-          <option value="Канноли с рикоттой">Канноли с рикоттой — 280 ₽</option>
-          <option value="Тирамису">Тирамису — 350 ₽</option>
-        </select>
+            <!-- Динамический блок «Ваш выбор» -->
+            <div class="order-choice">
+              <p class="order-choice__label">Ваш выбор</p>
+              <p class="order-choice__name" id="choiceName">Позиция не выбрана</p>
+              <p class="order-choice__price" id="choicePrice">—</p>
+            </div>
+          </div>
 
-        <label class="form-label" for="time">Время</label>
-        <input class="form-input" type="time" id="time">
+          <!-- Правая колонка: форма предзаказа -->
+          <div class="order-form-wrap">
+            <form class="order-form" id="orderForm" novalidate>
 
-        <button class="btn" type="submit">Оформить заказ</button>
+              <!-- Ряд 1: имя и телефон -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="name">Имя</label>
+                  <input class="form-input" type="text" id="name" name="name" placeholder="Ваше имя" autocomplete="name">
+                  <p class="field-error" id="nameError"></p>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="phone">Телефон</label>
+                  <input class="form-input" type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+                  <p class="field-error" id="phoneError"></p>
+                </div>
+              </div>
 
-        <!-- Блок вывода результата или ошибки -->
-        <p class="form-message" id="formMessage"></p>
-      </form>
+              <!-- Ряд 2: позиция и время -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="item">Позиция из меню</label>
+                  <select class="form-input" id="item" name="item">
+                    <option value="" data-price="">Выберите позицию</option>
+                    <option value="Эспрессо Палермо" data-price="180 ₽">Эспрессо Палермо — 180 ₽</option>
+                    <option value="Капучино Классико" data-price="250 ₽">Капучино Классико — 250 ₽</option>
+                    <option value="Сицилийский чай с цитрусом" data-price="290 ₽">Сицилийский чай с цитрусом — 290 ₽</option>
+                    <option value="Матча Латте" data-price="310 ₽">Матча Латте — 310 ₽</option>
+                    <option value="Канноли с рикоттой" data-price="280 ₽">Канноли с рикоттой — 280 ₽</option>
+                    <option value="Тирамису" data-price="350 ₽">Тирамису — 350 ₽</option>
+                  </select>
+                  <p class="field-error" id="itemError"></p>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="time">Время готовности</label>
+                  <input class="form-input" type="time" id="time" name="time">
+                  <p class="field-error" id="timeError"></p>
+                </div>
+              </div>
+
+              <!-- Кнопка отправки -->
+              <button class="btn" type="submit">Оформить заказ</button>
+
+              <!-- Сообщение об успешном оформлении -->
+              <p class="form-success" id="formSuccess"></p>
+            </form>
+          </div>
+
+        </div>
+      </div>
     </section>
 
   </main>
+
+  <!-- Подвал сайта -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p class="footer__name">Caffè Palermo</p>
+        <p class="footer__note">Учебный проект — Команда 1</p>
+      </div>
+      <div class="footer__contacts">
+        <p>г. Сочи, ул. Сицилийская, 15</p>
+        <p>+7 (900) 123-45-67</p>
+        <p>Ежедневно: 08:00–21:30</p>
+      </div>
+    </div>
+  </footer>
 
   <!-- Подключение скрипта -->
   <script src="script.js"></script>
