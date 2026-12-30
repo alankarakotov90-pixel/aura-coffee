@@ -72,15 +72,16 @@ orderForm.addEventListener('submit', function (event) {
 
   var isValid = true;
 
-  // Проверяем имя
-  if (nameInput.value.trim() === '') {
-    showError(nameInput, 'nameError', 'Введите ваше имя.');
+  // Проверяем имя (минимум 2 символа)
+  if (nameInput.value.trim().length < 2) {
+    showError(nameInput, 'nameError', 'Введите имя (минимум 2 символа).');
     isValid = false;
   }
 
-  // Проверяем телефон
-  if (phoneInput.value.trim() === '') {
-    showError(phoneInput, 'phoneError', 'Введите номер телефона.');
+  // Проверяем телефон (минимум 10 цифр)
+  var phoneDigits = phoneInput.value.replace(/\D/g, '');
+  if (phoneDigits.length < 10) {
+    showError(phoneInput, 'phoneError', 'Введите корректный номер телефона.');
     isValid = false;
   }
 
