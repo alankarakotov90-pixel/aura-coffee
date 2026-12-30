@@ -359,9 +359,7 @@ body {
 @media (max-width: 768px) {
   .section-title { font-size: 28px; }
 
-  /* Меню и кнопки в одну колонку */
-  .filters { flex-direction: column; }
-  .filter-btn { width: 100%; }
+  /* Карточки меню в одну колонку */
   .menu-list { grid-template-columns: 1fr; }
 
   /* Блок предзаказа в одну колонку */
@@ -378,4 +376,25 @@ body {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* Полировка мобильной версии */
+@media (max-width: 600px) {
+  /* Кнопки категорий — компактная сетка в 2 колонки */
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .filter-btn {
+    width: 100%;
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+
+  /* Компактный блок предзаказа на телефоне */
+  .order-info__title { font-size: 22px; }
+  .order-info { padding: 20px; }
+  .order-form-wrap { padding: 20px; }
 }
