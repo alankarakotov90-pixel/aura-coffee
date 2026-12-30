@@ -161,7 +161,7 @@ body {
 .order-info {
   background-color: #3d5a45;
   color: #F6F3EE;
-  padding: 40px 36px;
+  padding: 36px;
 }
 
 .order-info__title {
@@ -232,7 +232,7 @@ body {
 /* Правая колонка с формой */
 .order-form-wrap {
   background-color: #FFFFFF;
-  padding: 40px 36px;
+  padding: 36px;
 }
 
 /* Сетка полей формы в два ряда */
@@ -304,10 +304,18 @@ body {
   background-color: #324A39;
 }
 
+/* Подпись под кнопкой */
+.form-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #7A746D;
+  text-align: center;
+}
+
 /* Сообщение об успешном оформлении */
 .form-success {
   display: none;
-  margin-top: 18px;
+  margin-top: 14px;
   padding: 14px 16px;
   background-color: #EEF4F0;
   border: 1px solid #CFE0D4;
@@ -325,33 +333,26 @@ body {
 .footer {
   background-color: #1E1510;
   color: #E8E1D9;
-  padding: 32px 0;
+  padding: 24px 0;
   margin-top: 20px;
 }
 
 .footer__inner {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
+  align-items: center;
+  gap: 16px;
 }
 
-.footer__name {
-  font-size: 24px;
-  font-weight: 700;
-  margin-bottom: 8px;
+.footer__brand {
+  font-size: 15px;
+  font-weight: 600;
+  color: #F0EAE2;
 }
 
-.footer__note {
+.footer__copy {
   font-size: 14px;
   color: #B9AEA3;
-}
-
-.footer__contacts {
-  text-align: right;
-  font-size: 14px;
-  line-height: 1.8;
-  color: #D8CFC5;
 }
 
 /* Адаптивность для планшетов и телефонов */
@@ -373,6 +374,8 @@ body {
   .form-row { grid-template-columns: 1fr; gap: 0; }
 
   /* Подвал в одну колонку */
-  .footer__inner { flex-direction: column; }
-  .footer__contacts { text-align: left; }
+  .footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
