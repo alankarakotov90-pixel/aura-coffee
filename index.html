@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <!-- Настройки страницы -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Caffè Palermo — Sicilian Espresso Bar</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
-  <!-- Логотип (вернули из предыдущей версии) -->
-  <header class="site-header">
-    <div class="container">
-      <div class="logo">
+  <!-- Шапка: логотип, навигация, корзина -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="Caffè Palermo — на главную">
         <span class="logo__mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="16" cy="16" r="14.5" stroke="currentColor"/>
@@ -26,163 +25,703 @@
           <span class="logo__name">Caffè Palermo</span>
           <span class="logo__sub">Sicilian Espresso Bar</span>
         </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a class="main-nav__link" href="#top">Главная</a>
+
+        <div class="nav-dropdown" id="navDropdown">
+          <button class="main-nav__link nav-dropdown__trigger" type="button" aria-expanded="false" aria-controls="menuDropdown">
+            Меню
+            <svg class="nav-dropdown__arrow" viewBox="0 0 12 12" width="10" height="10" fill="none" aria-hidden="true">
+              <path d="m2.5 4.5 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown__panel" id="menuDropdown">
+            <p class="nav-dropdown__title">Разделы меню</p>
+            <a href="#coffee" data-filter="coffee"><span>Кофе</span><small>10 позиций</small></a>
+            <a href="#tea" data-filter="tea"><span>Чаи</span><small>9 позиций</small></a>
+            <a href="#dessert" data-filter="dessert"><span>Десерты</span><small>10 позиций</small></a>
+          </div>
+        </div>
+
+        <button class="main-nav__cta" type="button" data-cart-open>
+          Корзина <span class="cart-count" data-cart-count>0</span>
+        </button>
+      </nav>
+
+      <div class="header__actions">
+        <button class="tool-btn" type="button" id="themeToggle" aria-label="Сменить тему" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="header__cart" type="button" data-cart-open aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M4 8h16l-1.4 11H5.4L4 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Корзина</span>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
       </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <!-- Заглушка для зоны напарника (шапка и первый экран) -->
-  <section class="partner-zone">
-    <div class="container">
-      <div class="partner-zone__box">
-        <p class="partner-zone__label">Зона напарника</p>
-        <p class="partner-zone__text">Здесь будет шапка с навигацией и первый экран (витрина). Дизайн карточек меню — тоже зона напарника.</p>
+  <!-- Первый экран -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <h1 class="hero__title">Кофе, чай и десерты <span>на каждый день</span></h1>
+        <p class="hero__text">
+          Уютная кофейня с собственной обжаркой, привычными десертами
+          и большим выбором чая.
+        </p>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__circle"></div>
+        <div class="hero__cup">
+          <svg viewBox="0 0 320 300" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="160" cy="252" rx="112" ry="20" fill="#E8DFD0" fill-opacity="0.25"/>
+            <ellipse cx="160" cy="244" rx="92" ry="16" stroke="#F0E6D7" stroke-width="2"/>
+            <path d="M96 148h128v42c0 30-24 54-54 54h-20c-30 0-54-24-54-54v-42Z" fill="#F5F2EB" stroke="#F5F2EB" stroke-width="3"/>
+            <path d="M224 160h18c15 0 26 11 26 25s-11 25-26 25h-18" stroke="#F5F2EB" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="160" cy="148" rx="64" ry="14" fill="#EDE5D8" stroke="#F5F2EB" stroke-width="3"/>
+            <ellipse cx="160" cy="150" rx="54" ry="10" fill="#6B4429"/>
+            <path d="M120 152c14 8 66 8 80 0" stroke="#C79A6B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M138 112c-8-12 10-18 2-32M162 108c-8-12 10-18 2-32M186 112c-8-12 10-18 2-32" stroke="#F0E6D7" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.75"/>
+            <path d="M64 244h192" stroke="#E8DFD0" stroke-width="2" stroke-linecap="round" stroke-opacity="0.6"/>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
 
   <main>
 
-    <!-- Пункт 1 — Переключение категорий меню -->
+    <!-- Меню по категориям и подкатегориям -->
     <section class="section" id="menu">
       <div class="container">
         <p class="section-label">Меню</p>
-        <h2 class="section-title">Выберите напиток или десерт</h2>
+        <h2 class="section-title">Кофе, чаи и десерты</h2>
 
-        <!-- Кнопки фильтра категорий -->
         <div class="filters" id="filters">
-          <button class="filter-btn active" data-category="all" type="button">Все</button>
-          <button class="filter-btn" data-category="coffee" type="button">Кофе</button>
-          <button class="filter-btn" data-category="drinks" type="button">Чай и напитки</button>
-          <button class="filter-btn" data-category="dessert" type="button">Десерты</button>
+          <button class="filter-btn active" data-category="all" type="button">Все меню <span class="filter-btn__count">29</span></button>
+          <button class="filter-btn" data-category="coffee" type="button">Кофе <span class="filter-btn__count">10</span></button>
+          <button class="filter-btn" data-category="tea" type="button">Чаи <span class="filter-btn__count">9</span></button>
+          <button class="filter-btn" data-category="dessert" type="button">Десерты <span class="filter-btn__count">10</span></button>
         </div>
 
-        <!-- Базовые карточки-примеры (дизайн доработает напарник) -->
         <div class="menu-list" id="menuList">
-          <article class="card" data-category="coffee">
-            <h3 class="card-title">Эспрессо Палермо</h3>
-            <p class="card-meta">60 мл</p>
-            <p class="card-price">180 ₽</p>
-          </article>
 
-          <article class="card" data-category="coffee">
-            <h3 class="card-title">Капучино Классико</h3>
-            <p class="card-meta">250 мл</p>
-            <p class="card-price">250 ₽</p>
-          </article>
+          <!-- Категория: Кофе -->
+          <div class="menu-group" id="coffee" data-category="coffee">
+            <div class="menu-group__head">
+              <div class="menu-group__heading">
+                <span class="menu-group__index">01</span>
+                <h3 class="menu-group__title">Кофе</h3>
+              </div>
+              <span class="menu-group__note">10 позиций</span>
+            </div>
 
-          <article class="card" data-category="drinks">
-            <h3 class="card-title">Сицилийский чай с цитрусом</h3>
-            <p class="card-meta">400 мл</p>
-            <p class="card-price">290 ₽</p>
-          </article>
+            <div class="menu-subgroup">
+              <div class="menu-subgroup__head">
+                <h4 class="menu-subgroup__title">Классика</h4>
+                <span class="menu-subgroup__line" aria-hidden="true"></span>
+              </div>
+              <div class="menu-grid">
+                <!-- В .card__photo можно вставить <img src="путь-к-фото.jpg" alt="Название"> -->
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Эспрессо" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">60 мл</span>
+                    <h5 class="card-title">Эспрессо</h5>
+                    <p class="card-desc">Плотный шот с нотами тёмного шоколада, жжёных орехов и лёгкой кислинкой.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">160 ₽</p>
+                      <div class="card__stepper empty" data-item="Эспрессо" data-price="160 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
 
-          <article class="card" data-category="drinks">
-            <h3 class="card-title">Матча Латте</h3>
-            <p class="card-meta">300 мл</p>
-            <p class="card-price">310 ₽</p>
-          </article>
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Двойной эспрессо" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">60 мл</span>
+                    <h5 class="card-title">Двойной эспрессо</h5>
+                    <p class="card-desc">Две порции свежемолотого зерна для насыщенного вкуса и густой крема.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">210 ₽</p>
+                      <div class="card__stepper empty" data-item="Двойной эспрессо" data-price="210 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
 
-          <article class="card" data-category="dessert">
-            <h3 class="card-title">Канноли с рикоттой</h3>
-            <p class="card-meta">120 г</p>
-            <p class="card-price">280 ₽</p>
-          </article>
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Американо" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">250 мл</span>
+                    <h5 class="card-title">Американо</h5>
+                    <p class="card-desc">Эспрессо, разбавленный горячей водой: мягкий, чистый и без лишней горечи.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">190 ₽</p>
+                      <div class="card__stepper empty" data-item="Американо" data-price="190 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
 
-          <article class="card" data-category="dessert">
-            <h3 class="card-title">Тирамису</h3>
-            <p class="card-meta">150 г</p>
-            <p class="card-price">350 ₽</p>
-          </article>
-        </div>
-      </div>
-    </section>
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Ристретто" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">30 мл</span>
+                    <h5 class="card-title">Ристретто</h5>
+                    <p class="card-desc">Короткий концентрированный шот для тех, кто любит яркий и крепкий кофе.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">150 ₽</p>
+                      <div class="card__stepper empty" data-item="Ристретто" data-price="150 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
 
-    <!-- Пункт 2 — Блок предзаказа на всю ширину (две колонки) -->
-    <section class="section order-section" id="order">
-      <div class="container">
-        <div class="order-layout">
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Фильтр-кофе" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">300 мл</span>
+                    <h5 class="card-title">Фильтр-кофе</h5>
+                    <p class="card-desc">Мягкий кофе ручной заварки с ореховыми и цветочными нотами.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">230 ₽</p>
+                      <div class="card__stepper empty" data-item="Фильтр-кофе" data-price="230 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
 
-          <!-- Левая колонка: информация о предзаказе -->
-          <div class="order-info">
-            <p class="section-label section-label--light">Предзаказ</p>
-            <h2 class="order-info__title">Предзаказ без очереди</h2>
-            <p class="order-info__text">
-              Соберём ваш заказ заранее, чтобы вы забрали его в удобное время без ожидания.
-            </p>
+            <div class="menu-subgroup">
+              <div class="menu-subgroup__head">
+                <h4 class="menu-subgroup__title">С молоком и холодный</h4>
+                <span class="menu-subgroup__line" aria-hidden="true"></span>
+              </div>
+              <div class="menu-grid">
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Капучино" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">250 мл</span>
+                    <h5 class="card-title">Капучино</h5>
+                    <p class="card-desc">Двойной эспрессо и бархатистое молоко с нежной тонкой пенкой.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">240 ₽</p>
+                      <div class="card__stepper empty" data-item="Капучино" data-price="240 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
 
-            <!-- Условия самовывоза -->
-            <ul class="order-info__list">
-              <li class="order-info__item">
-                <span class="order-info__term">Время приготовления</span>
-                <span class="order-info__value">10–15 минут</span>
-              </li>
-              <li class="order-info__item">
-                <span class="order-info__term">Приём заказов</span>
-                <span class="order-info__value">08:00–21:30</span>
-              </li>
-              <li class="order-info__item">
-                <span class="order-info__term">Оплата</span>
-                <span class="order-info__value">При получении</span>
-              </li>
-            </ul>
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Латте" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">300 мл</span>
+                    <h5 class="card-title">Латте</h5>
+                    <p class="card-desc">Мягкий кофе с большим количеством тёплого молока и тонким слоем пены.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">260 ₽</p>
+                      <div class="card__stepper empty" data-item="Латте" data-price="260 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
 
-            <!-- Динамический блок «Ваш выбор» -->
-            <div class="order-choice">
-              <p class="order-choice__label">Ваш выбор</p>
-              <p class="order-choice__name" id="choiceName">Позиция не выбрана</p>
-              <p class="order-choice__price" id="choicePrice">—</p>
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Раф" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">300 мл</span>
+                    <h5 class="card-title">Раф</h5>
+                    <p class="card-desc">Кофе со сливками и ванилью, взбитый до бархатистой пенки.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">310 ₽</p>
+                      <div class="card__stepper empty" data-item="Раф" data-price="310 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Мока" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">250 мл</span>
+                    <h5 class="card-title">Мока</h5>
+                    <p class="card-desc">Эспрессо с горячим шоколадом и молоком — для любителей сладкого кофе.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">280 ₽</p>
+                      <div class="card__stepper empty" data-item="Мока" data-price="280 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="coffee">
+                  <button class="card__fav" type="button" data-fav="Айс-латте" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">350 мл</span>
+                    <h5 class="card-title">Айс-латте</h5>
+                    <p class="card-desc">Холодный эспрессо с молоком и льдом — освежает в любой день.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">290 ₽</p>
+                      <div class="card__stepper empty" data-item="Айс-латте" data-price="290 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
 
-          <!-- Правая колонка: форма предзаказа -->
-          <div class="order-form-wrap">
-            <form class="order-form" id="orderForm" novalidate>
-
-              <!-- Ряд 1: имя и телефон -->
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="name">Имя</label>
-                  <input class="form-input" type="text" id="name" name="name" placeholder="Ваше имя" autocomplete="name">
-                  <p class="field-error" id="nameError"></p>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="phone">Телефон</label>
-                  <input class="form-input" type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel">
-                  <p class="field-error" id="phoneError"></p>
-                </div>
+          <!-- Категория: Чаи -->
+          <div class="menu-group" id="tea" data-category="tea">
+            <div class="menu-group__head">
+              <div class="menu-group__heading">
+                <span class="menu-group__index">02</span>
+                <h3 class="menu-group__title">Чаи</h3>
               </div>
+              <span class="menu-group__note">9 позиций</span>
+            </div>
 
-              <!-- Ряд 2: позиция и время -->
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="item">Позиция из меню</label>
-                  <select class="form-input" id="item" name="item">
-                    <option value="" data-price="">Выберите позицию</option>
-                    <option value="Эспрессо Палермо" data-price="180 ₽">Эспрессо Палермо — 180 ₽</option>
-                    <option value="Капучино Классико" data-price="250 ₽">Капучино Классико — 250 ₽</option>
-                    <option value="Сицилийский чай с цитрусом" data-price="290 ₽">Сицилийский чай с цитрусом — 290 ₽</option>
-                    <option value="Матча Латте" data-price="310 ₽">Матча Латте — 310 ₽</option>
-                    <option value="Канноли с рикоттой" data-price="280 ₽">Канноли с рикоттой — 280 ₽</option>
-                    <option value="Тирамису" data-price="350 ₽">Тирамису — 350 ₽</option>
-                  </select>
-                  <p class="field-error" id="itemError"></p>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="time">Время готовности</label>
-                  <input class="form-input" type="time" id="time" name="time">
-                  <p class="field-error" id="timeError"></p>
-                </div>
+            <div class="menu-subgroup">
+              <div class="menu-subgroup__head">
+                <h4 class="menu-subgroup__title">Классические чаи</h4>
+                <span class="menu-subgroup__line" aria-hidden="true"></span>
               </div>
+              <div class="menu-grid">
+                <article class="card" data-category="tea">
+                  <button class="card__fav" type="button" data-fav="Чёрный чай с лимоном" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">350 мл</span>
+                    <h5 class="card-title">Чёрный чай с лимоном</h5>
+                    <p class="card-desc">Крепкий листовой чёрный чай с ломтиком свежего лимона.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">170 ₽</p>
+                      <div class="card__stepper empty" data-item="Чёрный чай с лимоном" data-price="170 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
 
-              <!-- Кнопка отправки -->
-              <button class="btn" type="submit">Оформить заказ</button>
+                <article class="card" data-category="tea">
+                  <button class="card__fav" type="button" data-fav="Зелёный чай" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">350 мл</span>
+                    <h5 class="card-title">Зелёный чай</h5>
+                    <p class="card-desc">Лёгкий зелёный чай с мягким свежим послевкусием, без сахара.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">170 ₽</p>
+                      <div class="card__stepper empty" data-item="Зелёный чай" data-price="170 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
 
-              <!-- Подпись под кнопкой -->
-              <p class="form-note">Приготовим заказ точно к указанному времени.</p>
+                <article class="card" data-category="tea">
+                  <button class="card__fav" type="button" data-fav="Чай с бергамотом" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">350 мл</span>
+                    <h5 class="card-title">Чай с бергамотом</h5>
+                    <p class="card-desc">Чёрный чай с тонким ароматом бергамота — привычный фаворит.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">200 ₽</p>
+                      <div class="card__stepper empty" data-item="Чай с бергамотом" data-price="200 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
 
-              <!-- Сообщение об успешном оформлении -->
-              <p class="form-success" id="formSuccess"></p>
-            </form>
+                <article class="card" data-category="tea">
+                  <button class="card__fav" type="button" data-fav="Чай с молоком" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">350 мл</span>
+                    <h5 class="card-title">Чай с молоком</h5>
+                    <p class="card-desc">Чёрный чай с тёплым молоком и щепоткой корицы, очень мягкий.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">220 ₽</p>
+                      <div class="card__stepper empty" data-item="Чай с молоком" data-price="220 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="menu-subgroup">
+              <div class="menu-subgroup__head">
+                <h4 class="menu-subgroup__title">Популярные и травяные</h4>
+                <span class="menu-subgroup__line" aria-hidden="true"></span>
+              </div>
+              <div class="menu-grid">
+                <article class="card" data-category="tea">
+                  <button class="card__fav" type="button" data-fav="Матча-латте" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">300 мл</span>
+                    <h5 class="card-title">Матча-латте</h5>
+                    <p class="card-desc">Матча на тёплом молоке с деликатной сладостью и нежной пенкой.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">290 ₽</p>
+                      <div class="card__stepper empty" data-item="Матча-латте" data-price="290 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="tea">
+                  <button class="card__fav" type="button" data-fav="Каркаде" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">350 мл</span>
+                    <h5 class="card-title">Каркаде</h5>
+                    <p class="card-desc">Настой из лепестков гибискуса: яркий, кисло-сладкий, без кофеина.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">190 ₽</p>
+                      <div class="card__stepper empty" data-item="Каркаде" data-price="190 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="tea">
+                  <button class="card__fav" type="button" data-fav="Ромашковый чай" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">350 мл</span>
+                    <h5 class="card-title">Ромашковый чай</h5>
+                    <p class="card-desc">Мягкий сбор с ромашкой и липой, успокаивающий и без кофеина.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">170 ₽</p>
+                      <div class="card__stepper empty" data-item="Ромашковый чай" data-price="170 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="tea">
+                  <button class="card__fav" type="button" data-fav="Мятный чай" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">350 мл</span>
+                    <h5 class="card-title">Мятный чай</h5>
+                    <p class="card-desc">Освежающий чай со свежей мятой — приятно охлаждает и бодрит.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">180 ₽</p>
+                      <div class="card__stepper empty" data-item="Мятный чай" data-price="180 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="tea">
+                  <button class="card__fav" type="button" data-fav="Фруктовый чай с ягодами" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">350 мл</span>
+                    <h5 class="card-title">Фруктовый чай с ягодами</h5>
+                    <p class="card-desc">Ароматный настой с клубникой, малиной и яблоком, без сахара.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">210 ₽</p>
+                      <div class="card__stepper empty" data-item="Фруктовый чай с ягодами" data-price="210 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Категория: Десерты -->
+          <div class="menu-group" id="dessert" data-category="dessert">
+            <div class="menu-group__head">
+              <div class="menu-group__heading">
+                <span class="menu-group__index">03</span>
+                <h3 class="menu-group__title">Десерты</h3>
+              </div>
+              <span class="menu-group__note">10 позиций</span>
+            </div>
+
+            <div class="menu-subgroup">
+              <div class="menu-subgroup__head">
+                <h4 class="menu-subgroup__title">Торты и пирожные</h4>
+                <span class="menu-subgroup__line" aria-hidden="true"></span>
+              </div>
+              <div class="menu-grid">
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Чизкейк Нью-Йорк" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">150 г</span>
+                    <h5 class="card-title">Чизкейк Нью-Йорк</h5>
+                    <p class="card-desc">Плотный сливочный чизкейк на песочной основе с лёгкой кислинкой.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">340 ₽</p>
+                      <div class="card__stepper empty" data-item="Чизкейк Нью-Йорк" data-price="340 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Шоколадный брауни" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">130 г</span>
+                    <h5 class="card-title">Шоколадный брауни</h5>
+                    <p class="card-desc">Влажный брауни с тёмным шоколадом и хрустящими грецкими орехами.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">270 ₽</p>
+                      <div class="card__stepper empty" data-item="Шоколадный брауни" data-price="270 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Медовик" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">160 г</span>
+                    <h5 class="card-title">Медовик</h5>
+                    <p class="card-desc">Тонкие медовые коржи со сметанным кремом, домашний вкус из детства.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">320 ₽</p>
+                      <div class="card__stepper empty" data-item="Медовик" data-price="320 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Наполеон" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">160 г</span>
+                    <h5 class="card-title">Наполеон</h5>
+                    <p class="card-desc">Хрустящие слоёные коржи с нежным заварным кремом и сахарной пудрой.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">330 ₽</p>
+                      <div class="card__stepper empty" data-item="Наполеон" data-price="330 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Эклер с заварным кремом" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">130 г</span>
+                    <h5 class="card-title">Эклер с заварным кремом</h5>
+                    <p class="card-desc">Слоёное тесто, ванильный крем и глазурь из горького шоколада.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">250 ₽</p>
+                      <div class="card__stepper empty" data-item="Эклер с заварным кремом" data-price="250 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="menu-subgroup">
+              <div class="menu-subgroup__head">
+                <h4 class="menu-subgroup__title">Выпечка и лёгкие десерты</h4>
+                <span class="menu-subgroup__line" aria-hidden="true"></span>
+              </div>
+              <div class="menu-grid">
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Сырники со сметаной" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">180 г</span>
+                    <h5 class="card-title">Сырники со сметаной</h5>
+                    <p class="card-desc">Румяные творожные сырники со сметаной и ягодным соусом.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">290 ₽</p>
+                      <div class="card__stepper empty" data-item="Сырники со сметаной" data-price="290 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Круассан с шоколадом" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">150 г</span>
+                    <h5 class="card-title">Круассан с шоколадом</h5>
+                    <p class="card-desc">Слоёный круассан с начинкой из тёмного шоколада, подаётся тёплым.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">230 ₽</p>
+                      <div class="card__stepper empty" data-item="Круассан с шоколадом" data-price="230 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Булочка с корицей" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">160 г</span>
+                    <h5 class="card-title">Булочка с корицей</h5>
+                    <p class="card-desc">Мягкая дрожжевая булочка с корицей и сладкой глазурью.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">210 ₽</p>
+                      <div class="card__stepper empty" data-item="Булочка с корицей" data-price="210 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Пломбир с шоколадным соусом" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">150 г</span>
+                    <h5 class="card-title">Пломбир с шоколадным соусом</h5>
+                    <p class="card-desc">Сливочное мороженое с тёплым шоколадным соусом и ореховой крошкой.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">240 ₽</p>
+                      <div class="card__stepper empty" data-item="Пломбир с шоколадным соусом" data-price="240 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card" data-category="dessert">
+                  <button class="card__fav" type="button" data-fav="Печенье с шоколадными каплями" aria-label="В избранное">♡</button>
+                  <div class="card__photo"><img src="" alt="" hidden></div>
+                  <div class="card__body">
+                    <span class="card-meta">110 г</span>
+                    <h5 class="card-title">Печенье с шоколадными каплями</h5>
+                    <p class="card-desc">Мягкое домашнее печенье с кусочками тёмного шоколада.</p>
+                    <div class="card__bottom">
+                      <p class="card-price">180 ₽</p>
+                      <div class="card__stepper empty" data-item="Печенье с шоколадными каплями" data-price="180 ₽">
+                      <button class="card__stepper-btn card__stepper-btn--minus" type="button" data-step="-1" aria-label="Уменьшить количество">−</button>
+                      <span class="card__stepper-count">0</span>
+                      <button class="card__stepper-btn card__stepper-btn--plus" type="button" data-step="1" aria-label="Увеличить количество">+</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -199,7 +738,31 @@
     </div>
   </footer>
 
-  <!-- Подключение скрипта -->
+  <button class="scroll-top" type="button" id="scrollTop" aria-label="Наверх" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="cart-modal" id="cartModal" aria-hidden="true">
+    <div class="cart-modal__backdrop" data-close-cart></div>
+    <div class="cart-modal__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-modal__head">
+        <h2 id="cartTitle">Корзина</h2>
+        <button class="cart-modal__close" type="button" data-close-cart aria-label="Закрыть">×</button>
+      </div>
+      <ul class="cart-list" id="cartList"></ul>
+      <div class="cart-modal__total">
+        <span>Итого:</span>
+        <strong id="cartTotal">0 ₽</strong>
+      </div>
+      <button class="cart-checkout" type="button" id="checkoutButton">Оформить заказ</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
